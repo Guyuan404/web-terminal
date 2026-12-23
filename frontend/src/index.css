@@ -1,0 +1,270 @@
+@import "tailwindcss";
+
+:root {
+  --font: 'DejaVu Sans', 'Segoe UI', 'Microsoft YaHei UI', 'PingFang SC', system-ui, sans-serif;
+  --mono: 'Cascadia Code', 'JetBrains Mono', Consolas, 'DejaVu Sans Mono', monospace;
+}
+
+/* ============ Mono Contrast (default: pure black & white, high contrast) ============ */
+body[data-theme="mono-contrast"] {
+  --bg: #ffffff;
+  --bg-elev: #ffffff;
+  --bg-elev-2: #f0f0f0;
+  --bg-hover: #e8e8e8;
+  --border: #000000;
+  --border-strong: #000000;
+  --text: #000000;
+  --text-dim: #333333;
+  --text-faint: #666666;
+  --accent: #000000;
+  --accent-hover: #333333;
+  --accent-soft: rgba(0, 0, 0, 0.08);
+  --accent-ring: rgba(0, 0, 0, 0.55);
+  --accent-2: #000000;
+  --accent-2-soft: rgba(0, 0, 0, 0.08);
+  --warn: #555555;
+  --warn-soft: rgba(0, 0, 0, 0.08);
+  --danger: #000000;
+  --ok: #000000;
+  --term-bg: #000000;
+  --term-fg: #ffffff;
+  --term-prompt: #ffffff;
+  --term-accent: #cccccc;
+  --term-dim: #a0a0a0;
+  --selected-bg: rgba(0, 0, 0, 0.1);
+  --selection: rgba(0, 0, 0, 0.2);
+  --scrim: rgba(0, 0, 0, 0.6);
+}
+
+/* ============ Desert Rose (preview: data-theme="desert") ============ */
+body[data-theme="desert-rose"] {
+  --bg: #f6efe9;
+  --bg-elev: #fffbf7;
+  --bg-elev-2: #f0e4da;
+  --bg-hover: #ead9cd;
+  --border: rgba(93, 46, 70, 0.12);
+  --border-strong: rgba(93, 46, 70, 0.24);
+  --text: #3a1d2e;
+  --text-dim: #75596a;
+  --text-faint: #a38694;
+  --accent: #5d2e46;
+  --accent-hover: #763a58;
+  --accent-soft: rgba(93, 46, 70, 0.1);
+  --accent-ring: rgba(93, 46, 70, 0.34);
+  --accent-2: #b87d6d;
+  --accent-2-soft: rgba(184, 125, 109, 0.14);
+  --warn: #b87d6d;
+  --warn-soft: rgba(184, 125, 109, 0.16);
+  --danger: #b0485a;
+  --ok: #4f8a6a;
+  --term-bg: #21121b;
+  --term-fg: #f2e5df;
+  --term-prompt: #d4a5a5;
+  --term-accent: #c08b7c;
+  --term-dim: #8a6a7a;
+  --selected-bg: rgba(93, 46, 70, 0.1);
+  --selection: rgba(93, 46, 70, 0.2);
+  --scrim: rgba(33, 18, 27, 0.55);
+}
+
+/* ============ Ocean Depths (derived from preview swatches #1a2332/#2d8b8b/#a8dadc/#f1faee) ============ */
+body[data-theme="ocean-depths"] {
+  --bg: #eaf4f4;
+  --bg-elev: #f9fdfd;
+  --bg-elev-2: #dcecec;
+  --bg-hover: #cfe4e4;
+  --border: rgba(26, 35, 50, 0.12);
+  --border-strong: rgba(26, 35, 50, 0.24);
+  --text: #14212e;
+  --text-dim: #46606e;
+  --text-faint: #7b949e;
+  --accent: #2d8b8b;
+  --accent-hover: #247373;
+  --accent-soft: rgba(45, 139, 139, 0.12);
+  --accent-ring: rgba(45, 139, 139, 0.34);
+  --accent-2: #1a2332;
+  --accent-2-soft: rgba(26, 35, 50, 0.1);
+  --warn: #b07a1f;
+  --warn-soft: rgba(176, 122, 31, 0.12);
+  --danger: #b44b4b;
+  --ok: #2f8a6a;
+  --term-bg: #0b1119;
+  --term-fg: #d7e3ea;
+  --term-prompt: #a8dadc;
+  --term-accent: #2d8b8b;
+  --term-dim: #5d7a85;
+  --selected-bg: rgba(45, 139, 139, 0.14);
+  --selection: rgba(45, 139, 139, 0.22);
+  --scrim: rgba(11, 17, 25, 0.52);
+}
+
+/* ============ Modern Minimalist (preview: data-theme="minimal") ============ */
+body[data-theme="modern-minimalist"] {
+  --bg: #f4f6f8;
+  --bg-elev: #ffffff;
+  --bg-elev-2: #eef1f4;
+  --bg-hover: #e6eaef;
+  --border: rgba(54, 69, 79, 0.12);
+  --border-strong: rgba(54, 69, 79, 0.24);
+  --text: #1f2a33;
+  --text-dim: #52606d;
+  --text-faint: #8a97a3;
+  --accent: #36454f;
+  --accent-hover: #2a363e;
+  --accent-soft: rgba(54, 69, 79, 0.1);
+  --accent-ring: rgba(54, 69, 79, 0.32);
+  --accent-2: #708090;
+  --accent-2-soft: rgba(112, 128, 144, 0.14);
+  --warn: #b07a1f;
+  --warn-soft: rgba(176, 122, 31, 0.12);
+  --danger: #b44b4b;
+  --ok: #3f8a52;
+  --term-bg: #1b232b;
+  --term-fg: #dde4ea;
+  --term-prompt: #9fb4c7;
+  --term-accent: #708090;
+  --term-dim: #6b7a88;
+  --selected-bg: rgba(54, 69, 79, 0.12);
+  --selection: rgba(112, 128, 144, 0.26);
+  --scrim: rgba(31, 42, 51, 0.5);
+}
+
+/* ============ Arctic Frost (preview: data-theme="arctic") ============ */
+body[data-theme="arctic-frost"] {
+  --bg: #eaf2fb;
+  --bg-elev: #ffffff;
+  --bg-elev-2: #dceaf9;
+  --bg-hover: #d0e2f5;
+  --border: rgba(74, 111, 165, 0.16);
+  --border-strong: rgba(74, 111, 165, 0.3);
+  --text: #17263a;
+  --text-dim: #46607f;
+  --text-faint: #8298b2;
+  --accent: #4a6fa5;
+  --accent-hover: #3d5e8e;
+  --accent-soft: rgba(74, 111, 165, 0.12);
+  --accent-ring: rgba(74, 111, 165, 0.35);
+  --accent-2: #d4e4f7;
+  --accent-2-soft: rgba(74, 111, 165, 0.1);
+  --warn: #b07a1f;
+  --warn-soft: rgba(176, 122, 31, 0.12);
+  --danger: #b44b4b;
+  --ok: #2f8a6a;
+  --term-bg: #0f1a29;
+  --term-fg: #dbe7f5;
+  --term-prompt: #a9c6e8;
+  --term-accent: #6f93c4;
+  --term-dim: #5f7896;
+  --selected-bg: rgba(74, 111, 165, 0.16);
+  --selection: rgba(74, 111, 165, 0.24);
+  --scrim: rgba(23, 38, 58, 0.48);
+}
+
+@theme inline {
+  --font-sans: var(--font);
+  --font-mono: var(--mono);
+
+  --color-bg: var(--bg);
+  --color-elev: var(--bg-elev);
+  --color-elev2: var(--bg-elev-2);
+  --color-hover: var(--bg-hover);
+  --color-line: var(--border);
+  --color-line-strong: var(--border-strong);
+  --color-fg: var(--text);
+  --color-dim: var(--text-dim);
+  --color-faint: var(--text-faint);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-ring: var(--accent-ring);
+  --color-accent2: var(--accent-2);
+  --color-accent2-soft: var(--accent-2-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-danger: var(--danger);
+  --color-ok: var(--ok);
+  --color-selected: var(--selected-bg);
+  --color-scrim: var(--scrim);
+  --color-term-bg: var(--term-bg);
+  --color-term-fg: var(--term-fg);
+  --color-term-prompt: var(--term-prompt);
+  --color-term-dim: var(--term-dim);
+  --color-term-accent: var(--term-accent);
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    height: 100dvh;
+    overflow: hidden;
+  }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font);
+    font-size: 13px;
+    overscroll-behavior: none;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 0.25s, color 0.25s;
+  }
+
+  ::selection {
+    background: var(--selection);
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--border-strong);
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--text-faint);
+  }
+}
+
+.xterm {
+  height: 100%;
+  padding: 6px 10px;
+}
+
+.xterm-viewport {
+  overflow-y: auto !important;
+}
+
+.cm-editor {
+  height: 100%;
+}
+.cm-editor.cm-focused {
+  outline: none;
+}
+.cm-scroller {
+  overflow: auto;
+}
+
+/* 移动端：表单控件使用 16px 避免 iOS 聚焦自动放大（CodeMirror 面板除外） */
+@media (max-width: 640px) {
+  input:not(.cm-panel input),
+  select:not(.cm-panel select),
+  textarea:not(.cm-panel textarea) {
+    font-size: 16px;
+  }
+
+  .cm-editor,
+  .cm-editor .cm-content,
+  .cm-editor .cm-panel input,
+  .cm-editor .cm-panel select,
+  .cm-editor .cm-panel button {
+    font-size: 13px;
+  }
+}

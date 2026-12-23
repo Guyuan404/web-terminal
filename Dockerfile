@@ -1,32 +1,42 @@
-FROM python:3.9-slim
+# Stage 1: Build React + Vite + Tailwind frontend
+FROM oven/bun:1-alpine AS frontend-builder
 
-# 安装必要的系统包
-RUN apt-get update && apt-get install -y \
+WORKDIR /frontend
+COPY frontend/package.json frontend/bun.lock* ./
+RUN bun install --frozen-lockfile || bun install
+COPY frontend ./
+RUN bun run build
+
+# Stage 2: Build Rust single binary (with embedded frontend/dist)
+FROM rust:1-slim-bookworm AS backend-builder
+
+WORKDIR /build
+COPY Cargo.toml Cargo.lock* ./
+COPY src ./src
+COPY --from=frontend-builder /frontend/dist ./frontend/dist
+RUN cargo build --release
+
+# Stage 3: Minimal runtime image
+FROM debian:bookworm-slim
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    ca-certificates \
     openssh-server \
     iputils-ping \
-    traceroute \
     && rm -rf /var/lib/apt/lists/*
 
-# 配置SSH服务
-RUN mkdir /var/run/sshd
-RUN echo 'root:default_password' | chpasswd
-RUN sed -i 's/#PermitRootLogin prohibit-password/PermitRootLogin yes/' /etc/ssh/sshd_config
+# Configure optional local SSH service for testing
+RUN mkdir -p /var/run/sshd \
+    && echo 'root:default_password' | chpasswd \
+    && sed -i 's/#PermitRootLogin prohibit-password/PermitRootLogin yes/' /etc/ssh/sshd_config
 
-# 设置工作目录
 WORKDIR /app
 
-# 复制项目文件
-COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
-
-COPY . .
-
-# 设置启动脚本权限
+COPY --from=backend-builder /build/target/release/web-terminal /app/web-terminal
 COPY start.sh /start.sh
 RUN chmod +x /start.sh
 
-# 暴露端口
+VOLUME ["/app/data"]
 EXPOSE 8000
 
-# 启动服务
-CMD ["/start.sh"] 
+CMD ["/start.sh"]

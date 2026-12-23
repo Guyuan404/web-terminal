@@ -1,7 +1,12 @@
-__pycache__/
-*.pyc
+/target/
+/data/
+/frontend/node_modules/
+/frontend/dist/
 .env
 .DS_Store
-venv/
 .idea/
-*.log 
+*.log
+*.tsbuildinfo
+hosts.json
+settings.json
+*.json.tmp

@@ -1,18 +1,28 @@
-version: '3'
 services:
   web:
     build: .
     ports:
       - "8000:8000"
-    container_name: ssh-a
-    privileged: true
-    restart: always
+    container_name: web-terminal
+    environment:
+      - BIND_HOST=0.0.0.0
+      - PORT=8000
+      - DB_PATH=/app/data/web_terminal.db
+      - MASTER_KEY_FILE=/app/data/.master.key
+      - LOCAL_SSH_HOST=127.0.0.1
+      - LOCAL_SSH_PORT=22
+      - LOCAL_SSH_USER=root
+      - LOCAL_SSH_PASSWORD=default_password
+      - RUST_LOG=web_terminal=info,tower_http=info
+    volumes:
+      - web_terminal_data:/app/data
+    restart: unless-stopped
     networks:
       - web_network
-    cap_add:
-      - NET_ADMIN
-      - NET_RAW
+
+volumes:
+  web_terminal_data:
 
 networks:
   web_network:
-    driver: bridge 
+    driver: bridge

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Web Terminal</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/favicon.svg" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('wt-theme');
+          var valid = ['mono-contrast', 'desert-rose', 'ocean-depths', 'modern-minimalist', 'arctic-frost'];
+          document.documentElement.dataset.theme = 'mono-contrast';
+          if (t && valid.indexOf(t) !== -1) document.documentElement.dataset.theme = t;
+          document.addEventListener('DOMContentLoaded', function () {
+            document.body.dataset.theme = document.documentElement.dataset.theme;
+          });
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
